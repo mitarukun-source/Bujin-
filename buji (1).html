@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>步·近 — 东华大学 × 大学生花卉节</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --moss: #3d5a3e;
+      --sage: #7a9e7e;
+      --fern: #a8c5a0;
+      --dew: #d6e8d4;
+      --cream: #f5f0e8;
+      --bark: #5c4a32;
+      --petal: #e8c5a0;
+      --sky: #b8d4c8;
+      --gold: #c9a84c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--cream);
+      color: var(--bark);
+      font-family: 'Noto Sans SC', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 2rem 5rem;
+      background:
+        radial-gradient(ellipse 120% 80% at 20% 110%, rgba(122,158,126,.35) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 60% at 85% 5%, rgba(168,197,160,.25) 0%, transparent 55%),
+        linear-gradient(170deg, #e8f0e4 0%, var(--cream) 60%, #ede4d4 100%);
+      overflow: hidden;
+    }
+
+    /* Decorative leaf rings */
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(122,158,126,.25);
+      pointer-events: none;
+    }
+    .hero::before { width: 340px; height: 340px; top: -60px; right: -80px; }
+    .hero::after  { width: 220px; height: 220px; bottom: 40px; left: -60px; }
+
+    .leaf-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(122,158,126,.18);
+      pointer-events: none;
+    }
+    .leaf-ring-1 { width: 500px; height: 500px; top: -150px; right: -180px; }
+    .leaf-ring-2 { width: 160px; height: 160px; bottom: 80px; left: 20px; }
+
+    .school-tag {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .22em;
+      color: var(--sage);
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp .8s .2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: clamp(4rem, 18vw, 7rem);
+      font-weight: 700;
+      color: var(--moss);
+      letter-spacing: .08em;
+      line-height: 1;
+      opacity: 0;
+      animation: fadeUp .9s .4s forwards;
+    }
+
+    .hero-dot {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      margin-top: 1.2rem;
+      font-size: .95rem;
+      color: var(--sage);
+      letter-spacing: .12em;
+      opacity: 0;
+      animation: fadeUp .9s .6s forwards;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      opacity: 0;
+      animation: fadeUp .8s 1.2s forwards;
+    }
+    .scroll-hint span {
+      font-size: .65rem;
+      letter-spacing: .18em;
+      color: var(--sage);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--sage), transparent);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+
+    /* ── Sections ── */
+    section {
+      padding: 4rem 1.8rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: .65rem;
+      letter-spacing: .28em;
+      color: var(--sage);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      padding: .2rem .8rem;
+      border: 1px solid var(--fern);
+      border-radius: 99px;
+    }
+
+    h2 {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--moss);
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: .95rem;
+      color: #5a4a38;
+      line-height: 1.95;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 0 1.8rem;
+    }
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--fern), transparent);
+    }
+    .divider-icon { font-size: 1rem; }
+
+    /* ── Concept card ── */
+    .concept-card {
+      background: linear-gradient(135deg, rgba(61,90,62,.07), rgba(168,197,160,.12));
+      border: 1px solid rgba(122,158,126,.3);
+      border-radius: 16px;
+      padding: 1.8rem 1.6rem;
+      margin-top: 1.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .concept-card::before {
+      content: '"';
+      font-family: 'Noto Serif SC', serif;
+      font-size: 7rem;
+      color: rgba(122,158,126,.1);
+      position: absolute;
+      top: -1.5rem;
+      left: .5rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* ── Easter egg / seasons ── */
+    .seasons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .9rem;
+      margin-top: 1.4rem;
+    }
+    .season-card {
+      border-radius: 12px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+    .season-card .season-icon { font-size: 2rem; margin-bottom: .5rem; }
+    .season-card .season-name {
+      font-family: 'Noto Serif SC', serif;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--moss);
+      margin-bottom: .3rem;
+    }
+    .season-card p { font-size: .78rem; color: #6a5a48; line-height: 1.6; }
+
+    .s-spring { background: rgba(168,197,160,.2); border: 1px solid rgba(168,197,160,.4); }
+    .s-summer { background: rgba(184,212,200,.2); border: 1px solid rgba(184,212,200,.4); }
+    .s-autumn { background: rgba(201,168,76,.12); border: 1px solid rgba(201,168,76,.3); }
+    .s-winter { background: rgba(214,232,212,.25); border: 1px solid rgba(214,232,212,.6); }
+
+    /* ── Vision ── */
+    .vision-block {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: linear-gradient(160deg, rgba(61,90,62,.06), rgba(232,200,160,.08));
+      border-radius: 20px;
+      margin-top: 1.4rem;
+    }
+    .vision-block .big-quote {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.15rem;
+      color: var(--moss);
+      font-weight: 600;
+      line-height: 2;
+    }
+
+    /* ── SDG Button ── */
+    .sdg-btn {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      margin: 2.5rem auto 0;
+      padding: 1rem 1.5rem;
+      background: var(--moss);
+      color: var(--cream);
+      border: none;
+      border-radius: 12px;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: .9rem;
+      letter-spacing: .06em;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: background .25s, transform .18s, box-shadow .25s;
+      box-shadow: 0 4px 18px rgba(61,90,62,.25);
+    }
+    .sdg-btn:hover {
+      background: #2a3f2b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(61,90,62,.35);
+    }
+    .sdg-btn .btn-sub {
+      display: block;
+      font-size: .68rem;
+      opacity: .7;
+      margin-top: .2rem;
+      letter-spacing: .1em;
+    }
+
+    /* ── Team ── */
+    .team-section {
+      background: linear-gradient(170deg, rgba(214,232,212,.4), rgba(245,240,232,.8));
+      border-top: 1px solid rgba(122,158,126,.2);
+      border-bottom: 1px solid rgba(122,158,126,.2);
+      padding: 3.5rem 1.8rem;
+    }
+    .team-inner { max-width: 540px; margin: 0 auto; }
+
+    .team-names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 1.2rem;
+    }
+    .team-name {
+      background: white;
+      border: 1px solid rgba(122,158,126,.35);
+      border-radius: 99px;
+      padding: .35rem .9rem;
+      font-size: .82rem;
+      color: var(--moss);
+    }
+    .team-name.leader {
+      background: var(--moss);
+      color: var(--cream);
+      border-color: var(--moss);
+    }
+
+    .teacher-row {
+      margin-top: 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .5rem;
+    }
+    .teacher-label {
+      font-size: .75rem;
+      color: var(--sage);
+      letter-spacing: .1em;
+    }
+    .teacher-name {
+      font-family: 'Noto Serif SC', serif;
+      font-size: .9rem;
+      color: var(--bark);
+      font-weight: 600;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 3.5rem 1.8rem 4rem;
+      background: var(--moss);
+      color: rgba(245,240,232,.75);
+    }
+    footer .footer-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.5rem;
+      color: var(--cream);
+      margin-bottom: .5rem;
+      letter-spacing: .1em;
+    }
+    footer .footer-host {
+      font-size: .78rem;
+      letter-spacing: .15em;
+      opacity: .7;
+      margin-bottom: 2rem;
+    }
+    footer .footer-tagline {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1rem;
+      color: var(--fern);
+      font-style: italic;
+      line-height: 2;
+    }
+    footer .footer-copy {
+      margin-top: 1.8rem;
+      font-size: .68rem;
+      opacity: .45;
+      letter-spacing: .1em;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: .4; }
+      50% { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="leaf-ring leaf-ring-1"></div>
+  <div class="leaf-ring leaf-ring-2"></div>
+
+  <p class="school-tag">Donghua University · 东华大学</p>
+  <h1 class="hero-title">步<span class="hero-dot">·</span>近</h1>
+  <p class="hero-sub">SDG × Monopoly &nbsp;｜&nbsp; 泡泡公园 · 奉贤</p>
+
+  <div class="scroll-hint">
+    <span>向下探索</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- Design Concept -->
+<section class="reveal">
+  <span class="section-label">Design Concept</span>
+  <h2>设计理念</h2>
+  <div class="concept-card">
+    <p>本项目的理论灵感源于中国社会学家项飙提出的<strong>「附近的消失」</strong>——物理比邻，却社交孤立。面对这一困境，我们以"步·近"为主题：用"步"回应"近"，让行进中的游戏拉近人与人的距离。</p>
+    <br>
+    <p>为此，我们将经典"大富翁"改造为<strong>地球合伙人游戏</strong>——地面即棋盘，每一步都是一次选择。游戏中每个格子都对应着联合国可持续发展目标（SDGs），承载健康、教育、生态、社区等多元议题。</p>
+    <br>
+    <p>参与者在行走与互动中，不仅体验游戏的乐趣，更重新关注"附近"的环境与人与自然的连接，让可持续发展的理念从脚下生根。</p>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><span class="divider-icon">🌿</span><div class="divider-line"></div></div>
+
+<!-- Easter Egg -->
+<section class="reveal">
+  <span class="section-label">Easter Egg</span>
+  <h2>彩蛋：四季花园 · 花圃小人</h2>
+  <p>在快节奏的"时间暴政"下，我们在花园中埋藏了一条<strong>四季的时间线</strong>——春、夏、秋、冬并存于此，让参与者慢下来，体会季节的流转。花圃中藏着四位四季小人，邀请你停下脚步、重新靠近植物与邻居。</p>
+
+  <div class="seasons-grid">
+    <div class="season-card s-spring">
+      <div class="season-icon">🌸</div>
+      <div class="season-name">春</div>
+      <p>万物萌发，靠近第一朵花</p>
+    </div>
+    <div class="season-card s-summer">
+      <div class="season-icon">🌿</div>
+      <div class="season-name">夏</div>
+      <p>绿意浓郁，靠近自然的呼吸</p>
+    </div>
+    <div class="season-card s-autumn">
+      <div class="season-icon">🍂</div>
+      <div class="season-name">秋</div>
+      <p>层林尽染，靠近流逝的时光</p>
+    </div>
+    <div class="season-card s-winter">
+      <div class="season-icon">❄️</div>
+      <div class="season-name">冬</div>
+      <p>静谧留白，靠近内心的附近</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><span class="divider-icon">🌱</span><div class="divider-line"></div></div>
+
+<!-- Vision -->
+<section class="reveal">
+  <span class="section-label">Our Vision</span>
+  <h2>我们的愿景</h2>
+  <div class="vision-block">
+    <p class="big-quote">
+      从脚下开始靠近——<br>
+      靠近自然、邻居、四季，<br>
+      以及那个日渐模糊的<br>
+      <strong>「附近」</strong>。
+    </p>
+  </div>
+</section>
+
+<!-- SDG Button -->
+<section class="reveal" style="padding-top:0">
+  <a class="sdg-btn" href="https://sdgs.un.org/goals" target="_blank" rel="noopener">
+    了解联合国可持续发展目标
+    <span class="btn-sub">Sustainable Development Goals · sdgs.un.org</span>
+  </a>
+</section>
+
+<div class="divider" style="padding:0 1.8rem 2rem"><div class="divider-line"></div><span class="divider-icon">🌼</span><div class="divider-line"></div></div>
+
+<!-- Team -->
+<div class="team-section">
+  <div class="team-inner reveal">
+    <span class="section-label">Team</span>
+    <h2>制作团队</h2>
+    <div class="team-names">
+      <span class="team-name leader">李昕蔚（组长）</span>
+      <span class="team-name">郑景文</span>
+      <span class="team-name">高诗卓</span>
+      <span class="team-name">金怡萱</span>
+      <span class="team-name">林泽西</span>
+      <span class="team-name">谢诺</span>
+      <span class="team-name">连心怡</span>
+      <span class="team-name">张蓁</span>
+      <span class="team-name">王彦元</span>
+      <span class="team-name">秦梓淏</span>
+    </div>
+
+    <div class="teacher-row">
+      <span class="teacher-label">指导老师 &nbsp;·</span>
+      <span class="teacher-name">马琳</span>
+      <span class="teacher-name">骆奕</span>
+      <span class="teacher-name">夏天</span>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-title">步·近</div>
+  <div class="footer-host">东华大学 · 大学生花卉节 出品</div>
+  <div class="footer-tagline">让每一步，都更近一步。</div>
+  <div class="footer-copy">© 2025 Donghua University · SDG × Monopoly · 泡泡公园</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+    { threshold: 0.12 }
+  );
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
